@@ -1,67 +1,221 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Razi Hosseini | Academic Website</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 850px;
-            margin: 60px auto;
-            padding: 20px;
-            line-height: 1.8;
-            color: #333;
-        }
-
-        h1 {
-            color: #183153;
-        }
-
-        nav a {
-            margin-right: 20px;
-            color: #286090;
-            text-decoration: none;
-        }
-
-        section {
-            margin-top: 40px;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Razi Hosseini — Ph.D. student in Geology and Geophysics at Missouri University of Science and Technology. Research interests include seismotectonics, computational geoscience, planetary science, and astronomy.">
+  <meta name="theme-color" content="#17324f">
+  <title>Razi Hosseini | Academic Website</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-    <h1>Razi Hosseini</h1>
-    <p>Academic Researcher | Research Interests</p>
-
-    <nav>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Razi Hosseini home">RH<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="sr-only">Toggle navigation</span><span></span><span></span><span></span>
+      </button>
+      <nav id="primary-nav" class="nav" aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#research">Research</a>
         <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#publications">Publications</a>
         <a href="#contact">Contact</a>
-    </nav>
+      </nav>
+    </div>
+  </header>
 
-    <section id="about">
-        <h2>About Me</h2>
-        <p>Welcome to my academic website.
-        I am interested in research, science, and academic development.</p>
+  <main id="main">
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Academic profile · Research · Exploration</p>
+          <h1>Razi <span>Hosseini</span></h1>
+          <p class="hero-role">Ph.D. Student in Geology and Geophysics</p>
+          <p class="hero-affiliation">Department of Earth Sciences and Engineering<br>Missouri University of Science and Technology</p>
+          <p class="hero-intro">I work across geoscience, computational methods, and astronomy, with interests spanning earthquake processes, tectonic systems, planetary science, and the analysis of scientific data.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#research">Explore my research</a>
+            <a class="button button-secondary" href="#contact">Get in touch</a>
+          </div>
+          <div class="hero-meta">
+            <span><i class="meta-dot"></i> Rolla, Missouri, USA</span>
+            <a href="mailto:rhn5c@mst.edu">rhn5c@mst.edu</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Research areas">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="hero-card-content">
+            <span class="card-kicker">Connecting disciplines</span>
+            <div class="discipline"><span class="discipline-icon">01</span><div><strong>Earth sciences</strong><small>Seismotectonics · Geophysics</small></div></div>
+            <div class="discipline"><span class="discipline-icon">02</span><div><strong>Computational methods</strong><small>Programming · Data analysis</small></div></div>
+            <div class="discipline"><span class="discipline-icon">03</span><div><strong>Space sciences</strong><small>Astronomy · Planetary science</small></div></div>
+            <p class="card-note">Scientific questions often benefit from perspectives that cross disciplinary boundaries.</p>
+          </div>
+        </aside>
+      </div>
     </section>
 
-    <section id="research">
-        <h2>Research Interests</h2>
-        <p>More information about my research will be added soon.</p>
+    <section id="about" class="section">
+      <div class="container narrow">
+        <p class="eyebrow">01 / About</p>
+        <h2>About me</h2>
+        <p class="lead">I am a Ph.D. student in Geology and Geophysics at Missouri University of Science and Technology.</p>
+        <p>My academic background combines a B.Sc. in Computer Engineering (Software) with graduate training in Geology (Tectonics). My research experience has focused on earthquake processes, seismicity, active structures, geomorphology, and crustal structure. I am also involved in astronomy-related research and have taught astronomy to children and teenagers.</p>
+        <p>This combination informs my interest in using computational tools and quantitative analysis to investigate problems in Earth and planetary sciences.</p>
+        <div class="about-facts">
+          <div><span class="fact-label">Current program</span><strong>Ph.D. in Geology and Geophysics</strong></div>
+          <div><span class="fact-label">Institution</span><strong>Missouri S&amp;T</strong></div>
+          <div><span class="fact-label">Languages</span><strong>Persian (native), English (fluent)</strong></div>
+        </div>
+      </div>
     </section>
 
-    <section id="education">
+    <section id="research" class="section section-tint">
+      <div class="container">
+        <p class="eyebrow">02 / Research</p>
+        <h2>Research interests</h2>
+        <p class="section-intro">A set of connected interests across tectonics, geophysics, computation, and planetary science.</p>
+        <div class="interest-grid">
+          <article class="interest-card"><span class="interest-number">01</span><h3>Tectonic seismology</h3><p>Earthquake mechanisms, seismicity, active fault systems, and seismotectonic interpretation.</p></article>
+          <article class="interest-card"><span class="interest-number">02</span><h3>Computational geoscience</h3><p>Seismic data analysis and processing, tectonic modeling, numerical simulation, and machine learning.</p></article>
+          <article class="interest-card"><span class="interest-number">03</span><h3>Planetary science</h3><p>Planetary tectonics and the relationship between seismicity, tectonic processes, and planetary environments.</p></article>
+          <article class="interest-card"><span class="interest-number">04</span><h3>Geomorphology</h3><p>Surface landforms and their relationship to active deformation and tectonic structures.</p></article>
+          <article class="interest-card"><span class="interest-number">05</span><h3>Astronomy</h3><p>Astronomy education and collaborative research involving asteroid rotation and binary contact systems.</p></article>
+          <article class="interest-card"><span class="interest-number">06</span><h3>Scientific computing</h3><p>Applying programming, quantitative methods, and data-driven approaches to scientific questions.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="section">
+      <div class="container">
+        <p class="eyebrow">03 / Education</p>
         <h2>Education</h2>
-        <p>My academic background and educational qualifications.</p>
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-date">2025 — Present</div>
+            <div class="timeline-body"><h3>Ph.D. in Geology and Geophysics</h3><p class="institution">Missouri University of Science and Technology · Rolla, Missouri, USA</p><p>Advisor: Dr. Stephen Gao</p></div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date">2020 — 2023</div>
+            <div class="timeline-body"><h3>M.Sc. in Geology (Tectonics)</h3><p class="institution">Shahid Bahonar University of Kerman · Kerman, Iran</p><p class="detail-label">Thesis</p><p>“Investigating the mechanism of earthquakes in Rafsanjan and surrounding area (Kerman province)”</p><p>Advisor: Dr. Majid Nemati · Co-advisor: Dr. Shahram Shafieibafti</p></div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date">2012 — 2017</div>
+            <div class="timeline-body"><h3>B.Sc. in Computer Engineering (Software)</h3><p class="institution">Vali-e-Asr University of Rafsanjan · Rafsanjan, Iran</p><p class="detail-label">Final project</p><p>“Review of electronic learning management systems (LMS)”</p><p>Advisor: Dr. Mohammad Dehghani Saryazdi</p></div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section id="contact">
-        <h2>Contact</h2>
-        <p>Email: your-email@example.com</p>
+    <section id="experience" class="section section-tint">
+      <div class="container">
+        <p class="eyebrow">04 / Experience</p>
+        <h2>Research &amp; teaching experience</h2>
+        <div class="experience-grid">
+          <article class="experience-card">
+            <span class="experience-period">2022 — Present</span>
+            <h3>Research Fellow</h3>
+            <p class="institution">Earthquake Research Center, Shahid Bahonar University of Kerman · Kerman, Iran</p>
+            <h4>Selected projects</h4>
+            <ul>
+              <li>Structural Characteristics of the Nodoushan Fault Zone and its Branches (2025)</li>
+              <li>Structural Analysis of Young Deformations in the Southern Rafsanjan Plain, Kerman Province (2024)</li>
+              <li>Investigating the mechanism of the November 2017 earthquake in Ezgeleh, Kermanshah, Iran (2024)</li>
+              <li>Estimation of crustal depth in South Khorasan Province, Iran (2024)</li>
+              <li>Seismicity and surface geomorphology of Central Iran (2024)</li>
+              <li>Seismic investigation of the Rafsanjan fault zone, Rafsanjan, Iran (2022)</li>
+            </ul>
+          </article>
+          <article class="experience-card">
+            <span class="experience-period">2018 — 2024</span>
+            <h3>Astronomy Instructor</h3>
+            <p class="institution">Center for the Intellectual Development of Children and Teenagers · Rafsanjan, Iran</p>
+            <p>Courses: Basics of Astronomy and Observational Astronomy.</p>
+          </article>
+          <article class="experience-card">
+            <span class="experience-period">2018 — 2019</span>
+            <h3>Computer Instructor</h3>
+            <p class="institution">Montazeran Elementary School · Rafsanjan, Iran</p>
+            <p>Courses: Computer and Scratch programming language.</p>
+          </article>
+        </div>
+      </div>
     </section>
 
+    <section id="publications" class="section">
+      <div class="container">
+        <p class="eyebrow">05 / Scholarly work</p>
+        <h2>Publications &amp; research</h2>
+        <p class="section-intro">Selected scholarly work listed in my CV. Publication details are reproduced from the January 2026 CV.</p>
+        <h3 class="subheading">Lead-author work</h3>
+        <ol class="publication-list">
+          <li><span class="pub-year">2023 · Master's thesis</span><p><strong>Investigation mechanism of earthquakes in Rafsanjan and surrounding area, Kerman province.</strong> Master's thesis, Shahid Bahonar University of Kerman, Kerman, Iran. In Persian.</p></li>
+          <li><span class="pub-year">2022 · Journal article</span><p>Hosseini, R., Nemati, M., &amp; Shafiei Bafti, S. “Investigation of seismicity and geomorphology of north and west of Kerman province.” <em>Research Approaches in Earth Sciences</em>, 18(2), 11–29. In Persian.</p><a class="text-link" href="https://www.magiran.com/paper/2510175" target="_blank" rel="noopener">View article ↗</a></li>
+        </ol>
+        <h3 class="subheading">Co-authored work</h3>
+        <ol class="publication-list">
+          <li><span class="pub-year">2025 · Journal article</span><p>Kamali, Z., Rashidi, A., Hosseini, R. S., &amp; Shafiei Bafti, S. (2025). “Structural Characteristics of the Nodoushan Fault Zone and its Branches.” <em>Journal of Tectonics</em>, 7(27), 74–90.</p><a class="text-link" href="https://doi.org/10.22077/jt.2025.9668.1205" target="_blank" rel="noopener">View DOI ↗</a></li>
+          <li><span class="pub-year">2025 · arXiv preprint</span><p>Nastaran, M., Poro, A., Hosseini, R., &amp; Najarzadeh, M. (2025). “Asteroid Rotation Periods: Statistical Analysis in the Diameter-Spin Distribution.” arXiv:2508.17415.</p><a class="text-link" href="https://arxiv.org/abs/2508.17415" target="_blank" rel="noopener">View preprint ↗</a></li>
+          <li><span class="pub-year">2024 · Journal article</span><p>Adibian, M., Nemati, M., &amp; Hosseini, R. “Estimation of crustal depth using P-wave receiver functions in South Khorasan province.” <em>Advanced Applied Geology</em> (2024). In Persian.</p><a class="text-link" href="https://doi.org/10.22055/aag.2024.47311.2461" target="_blank" rel="noopener">View DOI ↗</a></li>
+          <li><span class="pub-year">2022 · Journal article</span><p>Poro, A., Sarabi, S., Zamanpour, …, Hosseini, R., &amp; Hemati, M. (2022). “Investigation of the orbital period and mass relations for W UMa-type contact systems.” <em>Monthly Notices of the Royal Astronomical Society</em>, 510(4), 5315–5329.</p><a class="text-link" href="https://doi.org/10.1093/mnras/stab3775" target="_blank" rel="noopener">View DOI ↗</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="skills" class="section section-tint">
+      <div class="container">
+        <p class="eyebrow">06 / Methods &amp; tools</p>
+        <h2>Technical skills</h2>
+        <div class="skills-layout">
+          <div><h3>Geoscience &amp; data analysis</h3><div class="tag-list"><span>Earthquake focal mechanism analysis</span><span>First-arrival P-wave method</span><span>Earthquake clustering</span><span>Master Event Location Technique</span><span>Seismic data processing</span><span>Seismotectonic studies</span><span>Geological mapping</span><span>Simulation &amp; modeling</span><span>Machine learning</span></div></div>
+          <div><h3>Programming</h3><div class="skill-bars"><div class="skill-row"><span>Python</span><strong>Advanced</strong></div><div class="skill-row"><span>C++</span><strong>Intermediate</strong></div><div class="skill-row"><span>C#</span><strong>Intermediate</strong></div><div class="skill-row"><span>R</span><strong>Beginner</strong></div></div></div>
+          <div><h3>Software &amp; tools</h3><div class="tag-list"><span>ArcGIS</span><span>QGIS</span><span>ENVI</span><span>SEISAN</span><span>GMT</span><span>Google Earth Pro</span><span>Global Mapper</span><span>StereoNET</span><span>MATLAB</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="honors" class="section">
+      <div class="container">
+        <p class="eyebrow">07 / Recognition</p>
+        <h2>Awards &amp; honors</h2>
+        <ul class="honor-list">
+          <li><span>2025</span><p>Fully Funded PhD Scholarship in Geology and Geophysics, Missouri University of Science and Technology, Rolla, Missouri, USA.</p></li>
+          <li><span>2022</span><p>Ranked 2nd among the graduates of the Master's program in Geology (Tectonics), Shahid Bahonar University of Kerman.</p></li>
+          <li><span>2022</span><p>Recognized for the provisional discovery of the main belt asteroid in the name of 2021uc37, International Astronomical Search Collaboration (IASC).</p></li>
+          <li><span>2021</span><p>Recognized for the provisional discovery of the main belt asteroid in the name of 202pc69, International Astronomical Search Collaboration (IASC).</p></li>
+          <li><span>2020</span><p>National Graduate Full Scholarship in Geology, Shahid Bahonar University of Kerman, Kerman, Iran.</p></li>
+          <li><span>2012</span><p>National Undergraduate Full Scholarship in Computer Software Engineering, Vali-e-Asr University of Rafsanjan, Rafsanjan, Iran.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="additional" class="section section-tint">
+      <div class="container two-column">
+        <div><p class="eyebrow">08 / Academic community</p><h2>Conferences &amp; memberships</h2><h3 class="small-heading">Conference</h3><p>7th National Congress of Progressive Pioneers, Tehran, Iran, May 2015 · Participant.</p></div>
+        <div><h3 class="small-heading">Memberships</h3><ul><li>International Astronomical Search Collaboration (IASC), 2020–2023.</li><li>Student Society of Geology, Department of Geology, Shahid Bahonar University of Kerman, 2020–2023.</li><li>Student Society of Astronomy, Department of Physics, Vali-e-Asr University of Rafsanjan, 2012–2017.</li></ul></div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact-section">
+      <div class="container contact-grid">
+        <div><p class="eyebrow">09 / Contact</p><h2>Get in touch</h2><p class="section-intro">For research inquiries and academic collaboration, please feel free to contact me.</p></div>
+        <div class="contact-card">
+          <div><span class="contact-label">Academic email</span><a href="mailto:rhn5c@mst.edu">rhn5c@mst.edu</a></div>
+          <div><span class="contact-label">Additional email</span><a href="mailto:rs.hosseini70@gmail.com">rs.hosseini70@gmail.com</a></div>
+          <div><span class="contact-label">Institution</span><span>Missouri University of Science and Technology</span></div>
+          <div><span class="contact-label">Previous academic website</span><a href="https://sites.google.com/view/razihosseini/about" target="_blank" rel="noopener">Google Sites profile ↗</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner"><span>© <span id="year">2026</span> Razi Hosseini</span><span>Academic website · Built with HTML, CSS &amp; JavaScript</span><a href="#home">Back to top ↑</a></div>
+  </footer>
+  <script src="script.js"></script>
 </body>
 </html>
