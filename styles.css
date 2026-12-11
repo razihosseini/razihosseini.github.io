@@ -228,3 +228,38 @@ h2{font-size:clamp(33px,3.8vw,44px);letter-spacing:-.05em}
 .card-links a{color:var(--navy-2);font-size:12px;font-weight:700;text-decoration:none;border-bottom:1px solid #c9b18b;padding-bottom:3px}
 @media(max-width:850px){.hero-grid{grid-template-columns:1fr}.hero-photo-wrap{max-width:340px}.software-grid,.book-grid{grid-template-columns:1fr}}
 @media(max-width:650px){.hero{padding:62px 0 56px}.section{padding:66px 0}.hero-photo{width:min(100%,310px)}.software-card{grid-template-columns:1fr}.software-preview{border-left:0;border-top:1px solid #e2e7e9}.book-card{grid-template-columns:112px 1fr;padding:17px}.book-cover{width:100px}.book-cover-placeholder{width:100px;min-height:150px}.book-card-content{padding:4px 0 4px 12px}.software-card-content{padding:22px}}
+
+
+/* Modern Academic theme additions for portrait, software and book features */
+:root { --paper:#fbfaf7; --tint:#f3f1ec; --navy:#18324b; --navy-2:#294d6b; --ink:#263746; --muted:#687887; --gold:#c59a58; }
+body { background:var(--paper); color:var(--ink); }
+.site-header { background:rgba(251,250,247,.95); }
+.hero { background:radial-gradient(circle at 88% 14%,rgba(197,154,88,.10),transparent 25%),linear-gradient(115deg,#f8f6f1,#fbfaf7 56%,#edf1f2); padding:82px 0 78px; }
+.hero-grid { grid-template-columns:1.15fr .85fr; gap:clamp(36px,6vw,78px); }
+h1,h2 { color:var(--navy); }
+h1 { font-size:clamp(46px,6.4vw,72px); line-height:1.13; }
+h1 span { color:#547f9f; }
+.section { padding:92px 0; }
+.section-tint { background:var(--tint); }
+.button-primary { background:var(--navy); border-color:var(--navy); }
+.interest-card,.experience-card { border-radius:3px; }
+.hero-portrait-card { display:flex; align-items:center; justify-content:center; padding:clamp(18px,4vw,38px); background:linear-gradient(145deg,#e8edf0,#f8f6f1); }
+.hero-photo-wrap { width:100%; }
+.hero-photo { display:block; width:min(100%,390px); aspect-ratio:4/5; object-fit:cover; object-position:center 35%; margin:auto; border:7px solid white; outline:1px solid rgba(197,154,88,.65); box-shadow:0 24px 55px rgba(24,50,75,.18); border-radius:3px; }
+.hero-photo-placeholder { width:min(100%,390px); aspect-ratio:4/5; margin:auto; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; color:#294d6b; background:linear-gradient(145deg,#e5ebee,#f7f4ed); border:1px dashed #9aabb5; text-align:center; padding:24px; }
+.portrait-initials { font:700 64px/1 Georgia,serif; color:#18324b; }
+.hero-photo-placeholder small,.hero-photo-caption { color:#687887; }
+.hero-photo-caption { margin:14px 0 0; font-size:11px; text-align:center; letter-spacing:.04em; }
+.software-card { display:grid; grid-template-columns:1.1fr .9fr; background:white; border:1px solid #e6e0d6; box-shadow:0 10px 28px rgba(35,49,61,.045); }
+.software-card-content { padding:clamp(22px,4vw,34px); }
+.software-card h3,.book-card h3 { color:var(--navy); font:700 22px/1.35 Georgia,serif; margin:10px 0; }
+.software-card p,.book-card p { color:var(--muted); font-size:14px; }
+.software-type,.book-type { color:#987342; font-size:10px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; }
+.software-preview { display:grid; place-items:center; padding:22px; background:#edf1f2; border-left:1px solid #e2e7e9; }
+.software-placeholder,.book-cover-placeholder { width:100%; min-height:210px; display:grid; place-items:center; padding:24px; color:#5b7182; background:linear-gradient(135deg,rgba(24,50,75,.04),rgba(197,154,88,.10)); border:1px dashed #b9c5cc; text-align:center; font-size:13px; }
+.book-card { display:grid; grid-template-columns:180px 1fr; gap:24px; padding:26px; background:white; border:1px solid #e6e0d6; box-shadow:0 10px 28px rgba(35,49,61,.045); }
+.book-cover-wrap { display:grid; place-items:start center; }
+.book-cover-placeholder { width:150px; min-height:220px; aspect-ratio:2/3; }
+.book-card-content { align-self:center; }
+@media(max-width:850px) { .hero-grid {grid-template-columns:1fr;} }
+@media(max-width:700px) { .section{padding:66px 0;} .software-card{grid-template-columns:1fr;} .software-preview{border-left:0;border-top:1px solid #e2e7e9;} .book-card{grid-template-columns:105px 1fr;gap:14px;padding:18px;} .book-cover-placeholder{width:100px;min-height:150px;} }
