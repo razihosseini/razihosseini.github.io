@@ -1,27 +1,30 @@
-# Razi Hosseini — Academic Website
+Raziyeh Hosseini — Academic Portfolio
+A responsive, static academic portfolio website built from CV_RSH.docx.
 
-This is a static website built with HTML, CSS, and a small amount of JavaScript. It is designed for GitHub Pages.
+Included
+index.html — semantic page structure and CV content
+styles.css — responsive visual system and layout
+script.js — mobile navigation, reveal animations, sticky header, and dynamic footer year
+assets/CV_RSH.docx — downloadable CV
+assets/earth-from-space.jpg — local hero image
+Run locally
+No build step or package installation is required. From this folder, use any static server, for example:
 
-## Files
-- `index.html` — all website content and page structure
-- `styles.css` — layout, colors, typography, and responsive design
-- `script.js` — mobile navigation and current footer year
-- `assets/favicon.svg` — browser tab icon
+python3 -m http.server 8080
+Then open http://localhost:8080.
 
-## Publish with GitHub Pages
-1. Open your repository: `https://github.com/razihosseini/razihosseini.github.io`
-2. Upload the files and folders from this package to the repository root.
-3. Commit the changes to the `main` branch.
-4. In **Settings → Pages**, confirm the source is **Deploy from a branch**, branch **main**, folder **/(root)**.
-5. Visit `https://razihosseini.github.io` after the Pages deployment finishes.
+For a quick preview with Node.js:
 
-## Before publishing
-- Review all biographical and publication details carefully.
-- The current version uses the display name **Razi Hosseini** as requested.
-- The CV contains a campus mailing address; it has intentionally not been published on this website.
-- Both email addresses from the CV are included. Remove either if you do not want it public.
-- The asteroid provisional designations are reproduced as they appear in the supplied CV; verify them before publication if needed.
-- The downloadable CV itself is not included. Add a PDF to the repository only if you want it publicly accessible, then add a link in `index.html`.
-
-## Editing
-You can edit the text directly in `index.html`. Change colors and layout in `styles.css`. No build tools or package installation are required.
+npx serve .
+Publish with GitHub Pages
+Create a new GitHub repository, for example raziyeh-hosseini-portfolio.
+Upload all files and preserve the assets/ folder structure.
+In the repository, open Settings → Pages.
+Under Build and deployment, choose Deploy from a branch.
+Select the main branch and the / (root) folder, then save.
+GitHub will provide the public Pages URL after deployment.
+Customize
+Update biography, links, or publication details in index.html.
+Adjust colors, typography, and spacing in the :root section of styles.css.
+Replace assets/earth-from-space.jpg with another local image if desired.
+The hero image is downloaded from Unsplash and stored locally so the page does not depend on an external image request at runtime.
