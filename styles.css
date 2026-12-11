@@ -163,3 +163,68 @@ h3 { color: var(--navy); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+/* Razi Hosseini — Modern Academic theme refinements */
+:root {
+  --navy:#18324b; --navy-2:#294d6b; --blue:#547f9f; --ink:#263746;
+  --muted:#687887; --line:#e4e0d8; --paper:#fbfaf7; --tint:#f3f1ec;
+  --gold:#c59a58; --serif:"Libre Baskerville",Georgia,serif;
+  --sans:"DM Sans",Arial,sans-serif;
+}
+body{background:var(--paper);color:var(--ink);line-height:1.78}
+a{transition:color .18s ease}
+.site-header{background:rgba(251,250,247,.94);border-bottom-color:rgba(210,204,194,.75)}
+.header-inner{min-height:82px}
+.brand{letter-spacing:-.055em;font-size:24px}
+.nav a{color:#536271;font-size:12px;letter-spacing:.015em}
+.hero{padding:82px 0 78px;background:radial-gradient(circle at 88% 14%,rgba(197,154,88,.10),transparent 25%),linear-gradient(115deg,#f8f6f1 0%,#fbfaf7 56%,#edf1f2 100%)}
+.hero::before{border-color:rgba(41,77,107,.10)}
+.hero-grid{grid-template-columns:1.15fr .85fr;gap:clamp(36px,6vw,78px)}
+.eyebrow{color:#987342;letter-spacing:.19em}
+h1,h2{color:#18324b}
+h1{font-size:clamp(46px,6.4vw,72px);line-height:1.13}
+h1 span{color:#547f9f}
+.hero-role{font-size:18px}
+.hero-intro{color:#536271;max-width:610px}
+.button{border-radius:2px;min-height:46px;padding-inline:21px;letter-spacing:.01em}
+.button-primary{background:#18324b;border-color:#18324b}
+.button-primary:hover{background:#294d6b}
+.button-secondary{border-color:#b7aa96}
+.hero-card{min-height:390px;border-radius:3px;box-shadow:0 22px 52px rgba(24,50,75,.14)}
+.section{padding:92px 0}
+.section-tint{background:#f3f1ec}
+h2{font-size:clamp(33px,3.8vw,44px);letter-spacing:-.05em}
+.lead{font-size:19px}
+.interest-card,.experience-card,.skills-layout>div{border-color:#e7e2d9;box-shadow:0 7px 22px rgba(35,49,61,.025)}
+.interest-card{border-radius:3px;min-height:215px}
+.interest-card:hover{border-color:#c9b18b;box-shadow:0 12px 28px rgba(35,49,61,.06)}
+.timeline,.timeline-item{border-color:#ded8ce}
+.publication-list li{border-top-color:#e2ddd4}
+.tag-list span{background:#f1eee8;border-color:#e6dfd3;border-radius:2px}
+.contact-section{background:#18324b}
+.site-footer{background:#11283d}
+
+/* Personal portrait: apply .hero-photo to the img element. */
+.hero-photo{display:block;width:min(100%,390px);aspect-ratio:4/5;object-fit:cover;object-position:center 35%;margin-inline:auto;border:7px solid rgba(255,255,255,.92);outline:1px solid rgba(197,154,88,.65);box-shadow:0 24px 55px rgba(24,50,75,.18);border-radius:3px}
+.hero-photo-wrap{position:relative;max-width:420px;margin-inline:auto}
+.hero-photo-caption{margin:15px 0 0;color:var(--muted);font-size:11px;text-align:center;letter-spacing:.04em}
+
+/* Featured software and book cards. */
+.software-grid,.book-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+.software-card,.book-card{overflow:hidden;background:#fff;border:1px solid #e6e0d6;box-shadow:0 10px 28px rgba(35,49,61,.045)}
+.software-card{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(210px,.95fr);min-height:260px}
+.software-card-content,.book-card-content{padding:28px}
+.software-card h3,.book-card h3{margin:8px 0 10px;color:var(--navy);font:700 21px/1.35 var(--serif)}
+.software-card p,.book-card p{color:var(--muted);font-size:13px}
+.software-preview{min-height:220px;background:#e9eef1;border-left:1px solid #e2e7e9;display:grid;place-items:center;padding:18px}
+.software-preview img,.book-cover{display:block;max-width:100%;max-height:300px;object-fit:contain;box-shadow:0 12px 28px rgba(24,50,75,.13)}
+.software-placeholder,.book-cover-placeholder{width:100%;min-height:190px;display:grid;place-items:center;padding:24px;color:#5b7182;background:linear-gradient(135deg,rgba(24,50,75,.04),rgba(197,154,88,.10)),repeating-linear-gradient(0deg,transparent,transparent 27px,rgba(24,50,75,.06) 28px);border:1px dashed #b9c5cc;text-align:center;font-size:12px}
+.book-card{display:grid;grid-template-columns:170px 1fr;gap:0;padding:24px}
+.book-cover-wrap{display:grid;place-items:start center;padding:6px 12px 6px 0}
+.book-cover{width:150px;aspect-ratio:2/3;object-fit:cover}
+.book-cover-placeholder{width:145px;min-height:210px;aspect-ratio:2/3}
+.card-kicker,.software-type,.book-type{color:#987342;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+.card-links{display:flex;flex-wrap:wrap;gap:15px;margin-top:18px}
+.card-links a{color:var(--navy-2);font-size:12px;font-weight:700;text-decoration:none;border-bottom:1px solid #c9b18b;padding-bottom:3px}
+@media(max-width:850px){.hero-grid{grid-template-columns:1fr}.hero-photo-wrap{max-width:340px}.software-grid,.book-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.hero{padding:62px 0 56px}.section{padding:66px 0}.hero-photo{width:min(100%,310px)}.software-card{grid-template-columns:1fr}.software-preview{border-left:0;border-top:1px solid #e2e7e9}.book-card{grid-template-columns:112px 1fr;padding:17px}.book-cover{width:100px}.book-cover-placeholder{width:100px;min-height:150px}.book-card-content{padding:4px 0 4px 12px}.software-card-content{padding:22px}}
