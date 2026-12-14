@@ -20,9 +20,9 @@ razi-academic-site/
 Place the two image files in the `assets` folder using these exact filenames:
 
 - `earth-from-space.jpg` — hero background image
-- `photo_Razi.jpg` — profile portrait
+- `photo_Razi.jpg` — profile portrait (the page checks `assets/photo_Razi.jpg` first, then `photo_Razi.jpg` beside `index.html`)
 
-The HTML and CSS already reference these paths. Keep the filenames and capitalization exactly as shown.
+The hero background uses `assets/earth-from-space.jpg`. The profile image is loaded from `assets/photo_Razi.jpg`; if it is not found there, the script also checks the project root for `photo_Razi.jpg`. Keep the filename capitalization exactly as shown.
 
 ## Publish with GitHub Pages
 
