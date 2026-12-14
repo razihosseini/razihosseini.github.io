@@ -1,30 +1,40 @@
-Raziyeh Hosseini — Academic Portfolio
-A responsive, static academic portfolio website built from CV_RSH.docx.
+# Razi Hosseini — Academic Website
 
-Included
-index.html — semantic page structure and CV content
-styles.css — responsive visual system and layout
-script.js — mobile navigation, reveal animations, sticky header, and dynamic footer year
-assets/CV_RSH.docx — downloadable CV
-assets/earth-from-space.jpg — local hero image
-Run locally
-No build step or package installation is required. From this folder, use any static server, for example:
+A responsive, English-language academic portfolio website designed for GitHub Pages.
 
-python3 -m http.server 8080
-Then open http://localhost:8080.
+## Project structure
 
-For a quick preview with Node.js:
+```text
+razi-academic-site/
+├── index.html
+├── styles.css
+├── script.js
+├── README.md
+└── assets/
+    ├── earth-from-space.jpg
+    └── photo_Razi.jpg
+```
 
-npx serve .
-Publish with GitHub Pages
-Create a new GitHub repository, for example raziyeh-hosseini-portfolio.
-Upload all files and preserve the assets/ folder structure.
-In the repository, open Settings → Pages.
-Under Build and deployment, choose Deploy from a branch.
-Select the main branch and the / (root) folder, then save.
-GitHub will provide the public Pages URL after deployment.
-Customize
-Update biography, links, or publication details in index.html.
-Adjust colors, typography, and spacing in the :root section of styles.css.
-Replace assets/earth-from-space.jpg with another local image if desired.
-The hero image is downloaded from Unsplash and stored locally so the page does not depend on an external image request at runtime.
+## Add your images
+
+Place the two image files in the `assets` folder using these exact filenames:
+
+- `earth-from-space.jpg` — hero background image
+- `photo_Razi.jpg` — profile portrait
+
+The HTML and CSS already reference these paths. Keep the filenames and capitalization exactly as shown.
+
+## Publish with GitHub Pages
+
+1. Open the repository `razihosseini.github.io` on GitHub.
+2. Upload the contents of this project to the repository root (not an extra nested project folder).
+3. Make sure the `assets` folder and both image files are uploaded.
+4. Open **Settings → Pages**.
+5. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/(root)`, then save.
+6. After GitHub Pages finishes deploying, visit `https://razihosseini.github.io`.
+
+## Customize the software section
+
+The Software & Projects section currently contains clearly marked placeholder copy because the software name, purpose, features, screenshots, and release details have not yet been provided. Replace that content in `index.html` when those details are ready.
+
+All visitor-facing website content is in English (`<html lang="en">`).
