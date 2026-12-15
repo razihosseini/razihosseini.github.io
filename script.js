@@ -73,3 +73,31 @@ if (year) {
   year.textContent = new Date().getFullYear();
 }
 
+
+// Book cover: show a placeholder until assets/book-cover.jpg exists.
+const bookCover = document.querySelector('.book-cover');
+const bookImage = bookCover && bookCover.querySelector('img');
+
+if (bookImage) {
+  const markMissing = () => bookCover.classList.add('image-missing');
+  bookImage.addEventListener('error', markMissing);
+  if (bookImage.complete && bookImage.naturalWidth === 0) markMissing();
+}
+
+// FocalDesk screenshots open larger in a simple lightbox.
+const lightbox = document.getElementById('lightbox');
+
+if (lightbox) {
+  const lightboxImage = lightbox.querySelector('img');
+
+  document.querySelectorAll('.shot').forEach(shot =>
+    shot.addEventListener('click', () => {
+      const img = shot.querySelector('img');
+      lightboxImage.src = img.src;
+      lightboxImage.alt = img.alt;
+      lightbox.showModal();
+    })
+  );
+
+  lightbox.addEventListener('click', () => lightbox.close());
+}
