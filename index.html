@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -69,9 +70,76 @@
     </section>
 
     <section class="section" id="software">
-      <div class="section-kicker">05 / SOFTWARE &amp; PROJECTS</div><div class="section-heading"><h2>From scientific questions to tools.</h2><p class="section-lead">A dedicated space for research software and computational projects.</p></div>
-      <article class="software-feature"><div class="software-visual"><div class="software-window"><div class="window-bar"><b></b><b></b><b></b><span>SCIENTIFIC SOFTWARE</span></div><div class="window-body"><div class="window-sidebar"></div><div class="window-chart"><div class="chart-line"></div><div class="chart-line short"></div><div class="chart-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></div></div><div class="software-copy"><span class="tag tag-gold">IN DEVELOPMENT</span><h3>Your software project</h3><p class="muted">A scientific application currently in its final stages of development.</p><p>This project will be introduced here with its scientific motivation, intended users, core capabilities, workflow, screenshots and future development roadmap.</p><ul class="feature-list"><li>Purpose and problem it is designed to address</li><li>Key features and planned capabilities</li><li>Development status and future roadmap</li></ul><p class="placeholder-note">Project description to be completed when you share the software details.</p></div></article>
-      <div class="software-footnote">Have a research or software collaboration in mind? <a href="#contact">Get in touch →</a></div>
+      <div class="section-kicker">05 / SOFTWARE &amp; PROJECTS</div>
+      <div class="section-heading">
+        <h2>Scientific software development.</h2>
+        <p class="section-lead">Computational tools designed to support earthquake research and seismological analysis.</p>
+      </div>
+
+      <article class="software-feature">
+        <div class="software-visual">
+          <div class="software-window">
+            <div class="window-bar"><b></b><b></b><b></b><span>FOCALDESK</span></div>
+            <div class="window-body">
+              <div class="window-sidebar"></div>
+              <div class="window-chart">
+                <div class="chart-line"></div>
+                <div class="chart-line short"></div>
+                <div class="chart-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="software-copy">
+          <span class="tag tag-gold">VERSION 1.0.1</span>
+          <h3>FocalDesk</h3>
+          <p class="muted">A Scientific Desktop Application for Earthquake Focal Mechanism Analysis</p>
+
+          <p>
+            FocalDesk is a Python-based scientific desktop application developed
+            for calculating and visualizing earthquake focal mechanisms using
+            P-wave first-motion polarities.
+          </p>
+
+          <p>
+            It brings waveform inspection, polarity determination, station
+            geometry analysis, focal mechanism calculation, and uncertainty
+            assessment together in a unified workflow for local and regional
+            earthquake studies.
+          </p>
+
+          <h4>Key Features</h4>
+          <ul class="feature-list">
+            <li><strong>Waveform Analysis:</strong> Import and inspect seismic waveform data, including MiniSEED, SAC, SEED, and other formats supported by ObsPy.</li>
+            <li><strong>Manual Polarity Picking:</strong> Review P-wave first motions and classify them as compression (C) or dilatation (D).</li>
+            <li><strong>Picking Assistance:</strong> Use an optional STA/LTA-based assistant for P-wave arrival and polarity suggestions, supported by confidence and signal-to-noise information.</li>
+            <li><strong>Focal Mechanism Calculation:</strong> Search for strike, dip, and rake solutions using a grid-search approach.</li>
+            <li><strong>Beachball Visualization:</strong> Display lower-hemisphere equal-area focal mechanism solutions with station information.</li>
+            <li><strong>Uncertainty Assessment:</strong> Evaluate solution uniqueness and estimate uncertainties using a HASH-style Monte Carlo approach.</li>
+            <li><strong>Export and Validation:</strong> Export figures and numerical results in multiple formats and compare results with reference implementations such as SEISAN FOCMEC.</li>
+          </ul>
+
+          <h4>Technology &amp; Compatibility</h4>
+          <p>
+            FocalDesk is developed in Python and uses PySide6 for its graphical
+            user interface and ObsPy for seismic waveform handling. It is
+            designed for Windows, macOS, and Linux.
+          </p>
+
+          <p class="software-version">
+            <strong>Version:</strong> 1.0.1
+            <span> | </span>
+            <strong>Type:</strong> Desktop Scientific Software
+          </p>
+        </div>
+      </article>
+
+      <div class="software-footnote">
+        FocalDesk is intended to support reproducible and efficient workflows
+        in earthquake focal mechanism analysis.
+        <a href="#contact">Get in touch →</a>
+      </div>
     </section>
 
     <section class="section" id="publications">
