@@ -22,7 +22,9 @@ jobs:
       matrix:
         target: [local, live]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
       - name: Run Lighthouse on mobile and desktop
         shell: bash
         env:
@@ -40,12 +42,22 @@ jobs:
               sleep 5
             done
             if [ "$ready" != true ]; then echo "Published revision not yet confirmed"; exit 1; fi
+            echo "SECURITY_AUDIT: HTTPS certificate and response verified by curl"
+            curl -fsS --max-time 20 -D /tmp/site-headers.txt -o /dev/null "$SITE_URL"
+            grep -Ei '^(HTTP/|strict-transport-security:|x-content-type-options:|x-frame-options:|referrer-policy:|content-security-policy:|permissions-policy:|content-type:|cache-control:)' /tmp/site-headers.txt || true
+            printf 'HTTP_REDIRECT: '
+            curl -sS --max-time 20 -o /dev/null -w '%{http_code} %{redirect_url}\n' http://razihosseini.github.io/
+            echo "SOCIAL_PREVIEW:"
+            curl -fsS --max-time 20 -D /tmp/social-headers.txt -o /tmp/social-preview.jpg "$SITE_URL"assets/social-preview.jpg
+            grep -Ei '^(HTTP/|content-type:|content-length:)' /tmp/social-headers.txt || true
+            test -s /tmp/social-preview.jpg
+            cmp -s assets/social-preview.jpg /tmp/social-preview.jpg
           else
             SITE_URL="http://127.0.0.1:8080/"
             python3 -m http.server 8080 --bind 127.0.0.1 >/tmp/site-server.log 2>&1 &
             trap 'kill $! 2>/dev/null || true' EXIT
           fi
-          npm install --prefix /tmp/lighthouse-audit --no-audit --no-fund lighthouse@12
+          npm install --prefix /tmp/lighthouse-audit --no-audit --no-fund lighthouse@12.8.2
           LH=/tmp/lighthouse-audit/node_modules/.bin/lighthouse
           export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
           mkdir -p /tmp/lighthouse-reports
@@ -55,7 +67,7 @@ jobs:
             "$LH" "$SITE_URL" "${args[@]}" --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="/tmp/lighthouse-reports/$device.json" --quiet
             node -e 'const r=require(process.argv[1]); console.log("LIGHTHOUSE_RESULT", JSON.stringify({device: process.argv[2], scores:Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)])),metrics:Object.fromEntries(["first-contentful-paint","largest-contentful-paint","total-blocking-time","cumulative-layout-shift","speed-index"].map(k=>[k,r.audits[k]?.displayValue])),failed:Object.values(r.audits).filter(a=>a.score!==null&&a.score<0.9&&a.scoreDisplayMode!=="informative"&&a.scoreDisplayMode!=="notApplicable").map(a=>({id:a.id,title:a.title,score:a.score,display:a.displayValue,items:(Array.isArray(a.details?.items)?a.details.items:[]).slice(0,8).map(i=>({url:i.url,node:i.node?.snippet,selector:i.node?.selector,wastedBytes:i.wastedBytes,wastedMs:i.wastedMs}))}))}));' "/tmp/lighthouse-reports/$device.json" "$device"
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: lighthouse-reports-${{ matrix.target }}
