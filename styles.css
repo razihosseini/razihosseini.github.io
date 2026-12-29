@@ -1,5 +1,5 @@
-@font-face{font-family:'Portfolio Sans';src:url('assets/portfolio-sans.woff2') format('woff2');font-style:normal;font-weight:400 700;font-display:swap}
-@font-face{font-family:'Portfolio Serif';src:url('assets/portfolio-serif.woff2') format('woff2');font-style:normal;font-weight:500 700;font-display:swap}
+@font-face{font-family:'Portfolio Sans';src:url('assets/portfolio-sans.woff2?v=2') format('woff2');font-style:normal;font-weight:400 700;font-display:swap}
+@font-face{font-family:'Portfolio Serif';src:url('assets/portfolio-serif.woff2?v=2') format('woff2');font-style:normal;font-weight:500 700;font-display:swap}
 :root{--navy:#14283b;--ink:#1c2a36;--muted:#5d6d79;--gold:#e3b559;--accent:#966b1c;--paper:#fafaf8;--soft:#f1f3f1;--line:#e1e5e5;--serif:'Portfolio Serif',Georgia,serif;--sans:'Portfolio Sans',system-ui,Arial,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
