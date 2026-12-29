@@ -97,6 +97,20 @@ if (bookImage) {
   if (bookImage.complete && bookImage.naturalWidth === 0) markMissing();
 }
 
+// Sort gallery entries by their ISO date, newest first. Undated entries stay last.
+const gallery = document.querySelector('.gallery');
+if (gallery) {
+  const entries = Array.from(gallery.querySelectorAll('.photo'));
+  const dateKey = photo => {
+    const value = photo.querySelector('time[datetime]')?.getAttribute('datetime') || '';
+    return /^\d{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?)?$/.test(value) ? value : '';
+  };
+  const sorted = [...entries].sort((a, b) => dateKey(b).localeCompare(dateKey(a)));
+  if (sorted.some((photo, index) => photo !== entries[index])) {
+    sorted.forEach(photo => gallery.appendChild(photo));
+  }
+}
+
 // Hide only gallery photos that fail to load. Real entries remain visible.
 const photos = document.querySelectorAll('.gallery .photo');
 const galleryEmpty = document.querySelector('.gallery-empty');
