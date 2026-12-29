@@ -1,0 +1,43 @@
+name: Lighthouse audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'styles.css'
+      - 'script.js'
+      - 'assets/**'
+      - 'robots.txt'
+      - 'sitemap.xml'
+      - '.github/workflows/lighthouse.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Lighthouse on mobile and desktop
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8080 --bind 127.0.0.1 >/tmp/site-server.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          npm install --prefix /tmp/lighthouse-audit --no-audit --no-fund lighthouse@12
+          LH=/tmp/lighthouse-audit/node_modules/.bin/lighthouse
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
+          mkdir -p /tmp/lighthouse-reports
+          for device in mobile desktop; do
+            args=()
+            if [ "$device" = desktop ]; then args+=(--preset=desktop); fi
+            "$LH" http://127.0.0.1:8080/ "${args[@]}" --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="/tmp/lighthouse-reports/$device.json" --quiet
+            node -e 'const r=require(process.argv[1]); console.log("LIGHTHOUSE_RESULT", JSON.stringify({device: process.argv[2], scores:Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)])),metrics:Object.fromEntries(["first-contentful-paint","largest-contentful-paint","total-blocking-time","cumulative-layout-shift","speed-index"].map(k=>[k,r.audits[k]?.displayValue])),failed:Object.values(r.audits).filter(a=>a.score!==null&&a.score<0.9&&a.scoreDisplayMode!=="informative"&&a.scoreDisplayMode!=="notApplicable").map(a=>({id:a.id,title:a.title,score:a.score,display:a.displayValue,items:a.details?.items?.slice(0,8).map(i=>({url:i.url,node:i.node?.snippet,selector:i.node?.selector,wastedBytes:i.wastedBytes,wastedMs:i.wastedMs}))}))}));' "/tmp/lighthouse-reports/$device.json" "$device"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: /tmp/lighthouse-reports/*.json
+          retention-days: 7
