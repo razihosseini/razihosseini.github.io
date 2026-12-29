@@ -3,17 +3,27 @@ const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.main-nav');
 
 if (toggle && nav) {
+  function closeMenu(returnFocus = false) {
+    nav.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    if (returnFocus) toggle.focus();
+  }
   toggle.addEventListener('click', () => {
     const open = nav.classList.toggle('open');
     toggle.setAttribute('aria-expanded', String(open));
   });
-
   nav.querySelectorAll('a').forEach(link =>
-    link.addEventListener('click', () => {
-      nav.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-    })
+    link.addEventListener('click', () => closeMenu())
   );
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) closeMenu(true);
+  });
+  document.addEventListener('click', event => {
+    if (nav.classList.contains('open') && !nav.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+  });
+  window.matchMedia('(min-width: 1101px)').addEventListener('change', event => {
+    if (event.matches) closeMenu();
+  });
 }
 
 // Profile image: try assets folder first, then project root.
@@ -28,7 +38,7 @@ if (profileImage && profileFrame) {
 
   let imagePathIndex = 0;
 
-  profileImage.addEventListener('error', () => {
+  const handleProfileError = () => {
     imagePathIndex++;
 
     if (imagePathIndex < imagePaths.length) {
@@ -36,7 +46,9 @@ if (profileImage && profileFrame) {
     } else {
       profileFrame.classList.add('image-missing');
     }
-  });
+  };
+  profileImage.addEventListener('error', handleProfileError);
+  if (profileImage.complete && profileImage.naturalWidth === 0) handleProfileError();
 }
 
 // Back to top button appears after scrolling 320px.
@@ -61,7 +73,7 @@ if (backToTop) {
   backToTop.addEventListener('click', () => {
     window.scrollTo({
       top: 0,
-      behavior: 'smooth'
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
     });
   });
 }
@@ -80,24 +92,48 @@ const bookImage = bookCover && bookCover.querySelector('img');
 
 if (bookImage) {
   const markMissing = () => bookCover.classList.add('image-missing');
+  bookImage.addEventListener('load', () => bookCover.classList.remove('image-missing'));
   bookImage.addEventListener('error', markMissing);
   if (bookImage.complete && bookImage.naturalWidth === 0) markMissing();
 }
 
-// FocalDesk screenshots open larger in a simple lightbox.
-const lightbox = document.getElementById('lightbox');
+// Hide only gallery photos that fail to load. Real entries remain visible.
+const photos = document.querySelectorAll('.gallery .photo');
+const galleryEmpty = document.querySelector('.gallery-empty');
+const refreshGallery = () => {
+  if (galleryEmpty) galleryEmpty.hidden = [...photos].some(photo => !photo.hidden);
+};
+photos.forEach(photo => {
+  const img = photo.querySelector('img');
+  if (!img) { photo.hidden = true; return; }
+  const markMissing = () => { photo.hidden = true; refreshGallery(); };
+  img.addEventListener('error', markMissing);
+  if (img.complete && img.naturalWidth === 0) markMissing();
+});
+refreshGallery();
 
+// Enlarge gallery photos and FocalDesk screenshots, with an explicit close button.
+const lightbox = document.getElementById('lightbox');
 if (lightbox) {
   const lightboxImage = lightbox.querySelector('img');
-
-  document.querySelectorAll('.shot').forEach(shot =>
+  const closeButton = lightbox.querySelector('.lightbox-close');
+  let opener;
+  document.querySelectorAll('.shot').forEach(shot => {
     shot.addEventListener('click', () => {
       const img = shot.querySelector('img');
-      lightboxImage.src = img.src;
+      if (!img || !img.naturalWidth) return;
+      opener = shot;
+      lightboxImage.src = shot.dataset.fullSrc || img.currentSrc || img.src;
       lightboxImage.alt = img.alt;
       lightbox.showModal();
-    })
-  );
-
-  lightbox.addEventListener('click', () => lightbox.close());
+    });
+  });
+  closeButton?.addEventListener('click', () => lightbox.close());
+  lightbox.addEventListener('click', event => {
+    if (event.target === lightbox) lightbox.close();
+  });
+  lightbox.addEventListener('close', () => {
+    opener?.focus();
+    lightboxImage.removeAttribute('src');
+  });
 }

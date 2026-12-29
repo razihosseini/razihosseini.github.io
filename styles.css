@@ -158,3 +158,37 @@ footer a{color:var(--gold);text-decoration:none}
 .back-to-top{right:16px;bottom:16px;width:42px;height:42px}
 footer{padding:20px 7%;gap:12px;flex-wrap:wrap}}
 @media(max-width:480px){.interest-grid{grid-template-columns:1fr}.hero h1{font-size:52px}}
+
+/* Accessibility and responsive refinements; preserve the site's palette and layout. */
+:root{--accent:#855d17}
+:focus-visible{outline:2px solid #855d17;outline-offset:3px;box-shadow:0 0 0 2px #fff}
+.site-header :focus-visible,.hero :focus-visible,.contact-section :focus-visible,dialog :focus-visible,.back-to-top:focus-visible{outline-color:#ffe19a;box-shadow:0 0 0 2px #14283b}
+.skip-link{position:fixed;top:8px;left:8px;z-index:1100;transform:translateY(-150%);padding:10px 16px;border-radius:4px;background:#fff;color:var(--navy);font-weight:600}
+.skip-link:focus{transform:translateY(0)}
+.hero-art{background-image:linear-gradient(90deg,rgba(13,35,55,.9),rgba(16,43,65,.55) 50%,rgba(16,43,65,.15)),url('assets/earth-from-space.jpg');background-image:linear-gradient(90deg,rgba(13,35,55,.9),rgba(16,43,65,.55) 50%,rgba(16,43,65,.15)),image-set(url('assets/earth-from-space.webp') type('image/webp'),url('assets/earth-from-space.jpg') type('image/jpeg'))}
+.experience-grid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.about-grid>*,.book>*,.skills-grid>*,.publication-list article>*,.timeline-item>*,.interest-card,.shot{min-width:0}
+.contact-section a{color:#f3ce80;overflow-wrap:anywhere;max-width:100%}
+.publication-list a,.software-footnote a{text-decoration:underline;text-underline-offset:3px}
+.shot img{height:auto}
+.gallery .shot img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#101820}
+.gallery-empty[hidden],.photo[hidden]{display:none}
+#lightbox{position:fixed;overflow:visible}
+.lightbox-close{position:absolute;top:8px;right:8px;z-index:1;display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid #fff;border-radius:50%;background:#14283b;color:#fff;font-size:28px;line-height:1;cursor:pointer}
+.menu-toggle{min-width:44px;min-height:44px}
+@media(min-width:761px) and (max-width:1200px){.hero-content{max-width:calc(100% - 260px)}.hero-bottom{gap:20px}.hero-bottom span+span{padding-left:20px}}
+@media(max-width:1100px){.main-nav{max-height:calc(100vh - 68px);max-height:calc(100dvh - 68px);overflow-y:auto}.main-nav a{min-height:36px;display:flex;align-items:center}}
+@media(max-width:760px){
+  .hero{min-height:0;display:flex;flex-direction:column;align-items:flex-start;padding:110px 7% 0}
+  .hero-content{width:100%;max-width:none}
+  .portrait-wrap{position:relative;inset:auto;transform:none;align-self:flex-end;margin:24px 0}
+  .hero-bottom{position:relative;inset:auto;width:calc(100% + 16.28%);margin:0 -8.14%;padding:14px 7%;gap:8px}
+  .hero-actions .btn{min-height:44px}
+  .section{padding:56px 7%}
+  .section-heading{margin-bottom:28px}
+  .experience-grid article{padding:22px}
+  .contact-section .contact-email{display:block;max-width:100%;text-align:center;overflow-wrap:anywhere}
+  .contact-section .contact-email svg{vertical-align:middle;margin-right:6px}
+}
+@media(max-width:480px){.gallery{grid-template-columns:1fr}.hero h1{font-size:clamp(44px,14vw,52px)}.hero-actions{gap:8px}.btn{padding:10px 14px}.contact-section{padding:64px 14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
