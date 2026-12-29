@@ -7,11 +7,11 @@
   <meta name="description" content="Razi Hosseini — Ph.D. student in Geology and Geophysics, researching seismotectonics, computational geoscience and planetary science.">
   <meta name="theme-color" content="#10283d">
   <title>Razi Hosseini | Geology, Software Development & Astronomy</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/portfolio-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/portfolio-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
   <link rel="canonical" href="https://razihosseini.github.io/">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="profile">
@@ -28,7 +28,8 @@
   <meta name="twitter:description" content="Razi Hosseini — Ph.D. student in Geology and Geophysics, researching seismotectonics, computational geoscience and planetary science.">
   <meta name="twitter:image" content="https://razihosseini.github.io/assets/earth-from-space.jpg">
   <meta name="twitter:image:alt" content="Earth viewed from space">
-  <link rel="preload" as="image" href="assets/earth-from-space.webp" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/earth-from-space.webp" type="image/webp" media="(width > 760px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/earth-from-space-mobile.webp" type="image/webp" media="(width <= 760px)" fetchpriority="high">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -83,7 +84,7 @@
         <div class="gold-line"></div>
         <div class="hero-actions"><a class="btn btn-gold" href="#publications">View research</a><a class="btn btn-outline" href="assets/Razi_Hosseini_CV.pdf" download>Download CV</a><a class="btn btn-outline" href="#contact">Contact</a></div>
       </div>
-      <div class="portrait-wrap"><div class="profile-frame"><img class="profile-photo" src="./assets/photo_Razi.jpg" alt="Portrait of Razi Hosseini" width="177" height="236" decoding="async" fetchpriority="high"><span class="profile-fallback" aria-hidden="true">RH</span></div></div>
+      <div class="portrait-wrap"><div class="profile-frame"><img class="profile-photo" src="./assets/photo_Razi.webp" alt="Portrait of Razi Hosseini" width="177" height="236" decoding="async" fetchpriority="high"><span class="profile-fallback" aria-hidden="true">RH</span></div></div>
       <div class="hero-bottom"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2,12 6,12 8,5 12,19 15,9 17,12 22,12"/></svg>Geology &amp; Seismotectonics</span><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="8,6 2,12 8,18"/><polyline points="16,6 22,12 16,18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>Software Development</span><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><ellipse cx="12" cy="12" rx="10" ry="3.5" transform="rotate(-25 12 12)"/></svg>Astronomy &amp; Planetary Science</span></div>
     </section>
 
@@ -183,9 +184,9 @@
       </article>
 
       <div class="screenshots">
-        <button class="shot" type="button" aria-label="Enlarge FocalDesk screenshot 1"><img src="assets/Focaldesk2.png" alt="FocalDesk screenshot 1" width="1367" height="733" loading="lazy" decoding="async"></button>
-        <button class="shot" type="button" aria-label="Enlarge FocalDesk screenshot 2"><img src="assets/Focaldesk3.png" alt="FocalDesk screenshot 2" width="1366" height="732" loading="lazy" decoding="async"></button>
-        <button class="shot" type="button" aria-label="Enlarge FocalDesk screenshot 3"><img src="assets/Focaldesk4.png" alt="FocalDesk screenshot 3" width="1366" height="734" loading="lazy" decoding="async"></button>
+        <button class="shot" type="button" aria-label="Enlarge FocalDesk screenshot 1" data-full-src="assets/Focaldesk2.png"><img src="assets/Focaldesk2.webp" alt="FocalDesk screenshot 1" width="1367" height="733" loading="lazy" decoding="async"></button>
+        <button class="shot" type="button" aria-label="Enlarge FocalDesk screenshot 2" data-full-src="assets/Focaldesk3.png"><img src="assets/Focaldesk3.webp" alt="FocalDesk screenshot 2" width="1366" height="732" loading="lazy" decoding="async"></button>
+        <button class="shot" type="button" aria-label="Enlarge FocalDesk screenshot 3" data-full-src="assets/Focaldesk4.png"><img src="assets/Focaldesk4.webp" alt="FocalDesk screenshot 3" width="1366" height="734" loading="lazy" decoding="async"></button>
       </div>
 
       <p class="software-footnote">FocalDesk is intended to support reproducible and efficient workflows in earthquake focal mechanism analysis. <a href="#contact">Get in touch</a></p>
@@ -203,7 +204,7 @@
            Entries are sorted newest first; undated entries appear last. Missing images are hidden automatically. -->
       <div class="gallery">
         <figure class="photo">
-          <button class="shot" type="button" aria-label="Enlarge photograph of a salt-covered volcanic crater in Kerman Province" data-full-src="assets/gallery-2.webp"><img src="assets/gallery-2.webp" alt="Salt-covered crater floor surrounded by rocky volcanic crater walls in Kerman Province" width="1280" height="960" loading="lazy" decoding="async"></button>
+          <button class="shot" type="button" aria-label="Enlarge photograph of a salt-covered volcanic crater in Kerman Province" data-full-src="assets/gallery-2.webp"><img src="assets/gallery-2-thumb.webp" alt="Salt-covered crater floor surrounded by rocky volcanic crater walls in Kerman Province" width="960" height="720" loading="lazy" decoding="async"></button>
           <figcaption><p class="photo-text"><strong>Geological Field Visit to Volcanic Craters</strong> Exploring the volcanic craters of the Qal’eh Hasan Ali maar field near Rayen, Kerman Province. The crater floor is covered with salt deposits.</p><p class="photo-meta"><span class="photo-date"><time datetime="2022-06">June 2022</time></span><span class="photo-place">Kerman Province, Iran</span></p></figcaption>
         </figure>
         <figure class="photo">
@@ -237,6 +238,5 @@
   <dialog id="lightbox" aria-label="Enlarged image"><button class="lightbox-close" type="button" aria-label="Close enlarged image" autofocus>×</button><img alt=""></dialog>
   <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6,15 12,9 18,15"/></svg></button>
   <footer style="justify-content: center; text-align: center;"><span style="width: 100%; text-align: center;">© 2024–<span id="year">2026</span> by Razi Hosseini</span></footer>
-  <script src="script.js"></script>
 </body>
 </html>

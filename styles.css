@@ -1,4 +1,6 @@
-:root{--navy:#14283b;--ink:#1c2a36;--muted:#5d6d79;--gold:#e3b559;--accent:#966b1c;--paper:#fafaf8;--soft:#f1f3f1;--line:#e1e5e5;--serif:'Source Serif 4',Georgia,serif;--sans:'Inter',system-ui,Arial,sans-serif}
+@font-face{font-family:'Portfolio Sans';src:url('assets/portfolio-sans.woff2') format('woff2');font-style:normal;font-weight:400 700;font-display:swap}
+@font-face{font-family:'Portfolio Serif';src:url('assets/portfolio-serif.woff2') format('woff2');font-style:normal;font-weight:500 700;font-display:swap}
+:root{--navy:#14283b;--ink:#1c2a36;--muted:#5d6d79;--gold:#e3b559;--accent:#966b1c;--paper:#fafaf8;--soft:#f1f3f1;--line:#e1e5e5;--serif:'Portfolio Serif',Georgia,serif;--sans:'Portfolio Sans',system-ui,Arial,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans)}
@@ -197,3 +199,6 @@ footer{padding:20px 7%;gap:12px;flex-wrap:wrap}}
 @media(max-width:600px){.photo{grid-template-columns:minmax(0,1fr);gap:14px}.photo+.photo{padding-top:24px}.gallery{gap:24px}.photo-text strong{font-size:20px}}
 @media(max-width:480px){.hero h1{font-size:clamp(44px,14vw,52px)}.hero-actions{gap:8px}.btn{padding:10px 14px}.contact-section{padding:64px 14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Responsive hero image keeps the original composition on smaller screens. */
+@media(max-width:760px){.hero-art{background-image:linear-gradient(90deg,rgba(13,35,55,.9),rgba(16,43,65,.55) 50%,rgba(16,43,65,.15)),image-set(url('assets/earth-from-space-mobile.webp') type('image/webp'),url('assets/earth-from-space.jpg') type('image/jpeg'))}}

@@ -32,6 +32,7 @@ const profileFrame = document.querySelector('.profile-frame');
 
 if (profileImage && profileFrame) {
   const imagePaths = [
+    './assets/photo_Razi.webp',
     './assets/photo_Razi.jpg',
     './photo_Razi.jpg'
   ];
